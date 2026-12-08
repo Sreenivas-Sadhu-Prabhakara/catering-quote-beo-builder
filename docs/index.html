@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Catering Quote &amp; BEO Builder · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for caterers in India and the Philippines: enter guests and menu for an itemised per-plate quote with margin and a GST or VAT line, then explode it into a Banquet Event Order with prep sheet, staffing and timeline.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Catering Quote &amp; BEO <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Food &amp; catering · India and the Philippines</p>
+    <h1>Catering quote and banquet event order builder</h1>
+    <p class="lede">Caterers quote on paper and WhatsApp, and the headcount-to-menu sums, the per-plate price and the kitchen's prep and staff plan all get worked out separately, by hand, under time pressure. This tool does them once, from one set of figures: guests and menu in, an itemised quote out, and one click later the Banquet Event Order the kitchen and floor run from.</p>
+    <div class="who">
+      <span class="pill">Caterers, banquet cooks, tiffin units doing events</span>
+      <span class="pill reg">GST (CGST Act 2017) · VAT (NIRC s. 108)</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p><strong>Quote.</strong> You enter the guaranteed guests, the service style and the menu. For each dish you give what one kg, litre or piece of the finished dish costs you to make, how much one guest eats, and what share of guests will take it. The tool adds your overage, works out portions and quantities, costs the food, costs the staff from the staffing plan it builds, adds the extras you fold into the plate, and prices one plate at your target margin on the selling price, rounded up to your step. Extras billed separately (a live counter, a carving station) become their own lines. Then the tax line, the total, the advance on booking and the balance.</p>
+    <p>If you have already told the client a price, type it in. The tool stops suggesting one and tells you the margin that price actually leaves, and warns you if it is below your target or below cost.</p>
+    <p><strong>Banquet Event Order.</strong> The same event, exploded for the people who have to deliver it:</p>
+    <ul>
+      <li><strong>Prep sheet</strong> — per dish: portions to make, the quantity in kg, litres or pieces, batches, minutes of work, and when any advance prep (soaking, marinating) has to start.</li>
+      <li><strong>Stations</strong> — the minutes of work at each station, the cooks that need, and the time each station has to start to be done before the van leaves.</li>
+      <li><strong>Staffing</strong> — cooks, kitchen helpers, servers, captains and dishwashers, with the ratio behind each count, the call time and the wage cost. That wage cost is the labour line in the quote, so the two can never disagree.</li>
+      <li><strong>Timeline</strong> — final headcount due, purchasing done, advance prep, station starts, van leaves, team on site, service, breakdown.</li>
+    </ul>
+    <p>Both the quote and the BEO print cleanly from the browser. Your internal costing is left off the printed quote.</p>
+
+    <h2>Worked example</h2>
+    <p>A plated lunch for 100 guests at 13:00, with 10% overage, a 20% target margin, a ₹5 rounding step and 5% GST. This is one of the tests in the repository, every figure checked by hand.</p>
+    <pre>Curry   200 g x 110 portions  = 22 kg   at ₹150/kg     = ₹3,300.00
+Roti    2 pc  x  55 portions  = 110 pc  at ₹10/pc      = ₹1,100.00   (50% take it)
+Lassi   150 ml x 110 portions = 16.5 L  at ₹40/L       =   ₹660.00
+                                               food     = ₹5,060.00
+staff: 3 cooks, 2 helpers, 10 servers (plated 1:10),
+       1 captain, 1 dishwasher                          = ₹17,000.00
+transport, folded into the plate                        = ₹2,000.00
+
+plate cost      = ₹24,060.00 / 100            = ₹240.60
+plate price     = 240.60 / (1 - 20%) = 300.75 -> ₹305.00
+menu 100 x ₹305 = ₹30,500 + live counter ₹5,000 = ₹35,500.00
+GST 5%          = ₹1,775.00        total = ₹37,275.00
+margin on price = 23.77%           markup on cost = 31.19%
+
+timeline: kitchen starts 09:15 (hot kitchen, 180 min, 2 cooks)
+          van leaves 10:45, team on site 11:30, service 13:00</pre>
+
+    <h2>Who it's for</h2>
+    <p>Caterers and banquet cooks in <strong>India</strong> and the <strong>Philippines</strong>, and tiffin and home-kitchen units starting to take event orders: anyone who has lost a bid by being slow to quote, or lost the margin on one because the staffing or the overage was not in the price.</p>
+
+    <h2>The rules it implements</h2>
+    <p>Only the tax line touches a rule, and even there the rate is a parameter you confirm, not a figure the tool asserts.</p>
+    <ul>
+      <li><strong>India — GST</strong> under the <strong>Central Goods and Services Tax Act, 2017</strong> and its state and integrated counterparts. The default is 5%, the rate commonly applied to outdoor catering without input tax credit. Other rates apply in some cases and the notified rates change, so the field is labelled <em>check current rules</em>.</li>
+      <li><strong>Philippines — VAT</strong> at 12% on the sale of services under <strong>section 108 of the National Internal Revenue Code of 1997</strong>, as amended. A caterer who is not VAT-registered pays percentage tax under section 116 instead; set the tax name and rate to match your registration.</li>
+    </ul>
+    <p>There is no licensing hook: this tool does not track FSSAI registration, a sanitary permit or a business permit.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/catering-quote-beo-builder
+cd catering-quote-beo-builder
+go build -o catering-quote-beo-builder .
+./catering-quote-beo-builder
+
+# choose a different port or data file
+./catering-quote-beo-builder -addr 127.0.0.1:8137 -data ~/catering.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. Load the India or Philippines sample to see a whole event worked through, then replace its figures with your own.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file at the path given by <code>-data</code>: your events, menus, costs and working figures. It is written atomically and with owner-only permissions. The tool binds to loopback and makes <strong>no outbound network call of any kind</strong>.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Per-plate costing</h3><p>Food, staff and plate-folded extras, divided over the guaranteed guests, priced at a margin on the selling price and rounded up to your step.</p></div>
+      <div class="feat"><h3>Take rates and overage</h3><p>Not every guest has the second dessert. Portions follow the share who will take each dish, plus your overage on top of the guarantee.</p></div>
+      <div class="feat"><h3>Your price, checked</h3><p>Type the price you quoted and see the margin and markup it leaves, with a warning below target or below cost.</p></div>
+      <div class="feat"><h3>Prep sheet</h3><p>Quantities in kg, litres and pieces, batches and minutes per dish, advance prep times.</p></div>
+      <div class="feat"><h3>Staffing plan</h3><p>Cooks per station from the kitchen load, front of house from the service style, every ratio yours to change.</p></div>
+      <div class="feat"><h3>Timeline</h3><p>Worked back from service start: headcount deadline, purchasing, station starts, dispatch, setup, breakdown.</p></div>
+    </div>
+
+    <details class="assumptions">
+      <summary>Every default, and what it is based on</summary>
+      <p><strong>Guests per server — buffet 25, plated 10, family style 15; one captain per 10 servers; one helper per 2 cooks; one dishwasher per 100 guests.</strong> Common working ratios in the trade, not a standard. Change them to how your own team works.</p>
+      <p><strong>One cook's cooking minutes — 360.</strong> Productive time in the kitchen for one job. Yours to set.</p>
+      <p><strong>Overage 5%, margin 30%, advance 50%, rounding to 5.</strong> Business choices, not rules.</p>
+      <p><strong>Travel 45 min, setup 90, service 180, breakdown 60; final headcount 72 hours before; purchasing done 12 hours before the kitchen starts.</strong> Conventions to start from.</p>
+      <p><strong>Wages and every figure in the samples are made up</strong> for illustration. They are not market rates.</p>
+    </details>
+
+    <div class="note">
+      <p>This is a costing and planning aid. It is not tax advice and it files nothing. It does not apply the senior citizen or PWD discounts that Philippine law gives on some food sales, does not split a mixed-rate GST invoice, and does not cost recipes ingredient by ingredient: the cost of each dish is the per-kg, per-litre or per-piece figure you give it. Confirm your tax rate and registration with your tax adviser or the tax authority before you quote.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/catering-quote-beo-builder">Source</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

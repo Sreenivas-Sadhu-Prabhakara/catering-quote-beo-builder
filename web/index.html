@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Catering Quote &amp; BEO Builder · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Catering Quote &amp; BEO <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your events are stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Food &amp; catering · India and the Philippines</p>
+    <h1>Catering quote and banquet event order builder</h1>
+    <p class="lede">Enter the guests and the menu. Get an itemised per-plate quote with your margin and the GST or VAT line, then the Banquet Event Order from the same figures: prep sheet, staffing and timeline.</p>
+  </section>
+
+  <div class="eventbar">
+    <div class="field">
+      <label for="pick">Event <span class="hint">saved events, by date</span></label>
+      <select id="pick"></select>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="new-event">New event</button>
+      <button class="btn ghost" type="button" data-sample="IN">Sample: India</button>
+      <button class="btn ghost" type="button" data-sample="PH">Sample: Philippines</button>
+      <button class="btn primary" type="button" id="save">Save</button>
+      <button class="btn ghost danger" type="button" id="delete">Delete</button>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="event" aria-pressed="true">1 · Event &amp; menu</button>
+    <button type="button" data-tab="quote" aria-pressed="false">2 · Quote</button>
+    <button type="button" data-tab="beo" aria-pressed="false">3 · Banquet Event Order</button>
+    <button type="button" data-tab="figures" aria-pressed="false">Working figures</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- 1 · event and menu -->
+  <section class="panel" data-panel="event">
+    <div class="card-grid">
+      <div class="field"><label for="f-name">Event name</label><input type="text" id="f-name" data-f="name"></div>
+      <div class="field"><label for="f-client">Client</label><input type="text" id="f-client" data-f="client"></div>
+      <div class="field"><label for="f-venue">Venue</label><input type="text" id="f-venue" data-f="venue"></div>
+      <div class="field"><label for="f-date">Date</label><input type="date" id="f-date" data-f="date"></div>
+      <div class="field"><label for="f-start">Service starts</label><input type="time" id="f-start" data-f="start"></div>
+      <div class="field"><label for="f-guests">Guaranteed guests</label><input type="number" min="1" step="1" id="f-guests" data-f="guests" data-t="int"></div>
+      <div class="field"><label for="f-style">Service style</label>
+        <select id="f-style" data-f="style">
+          <option value="buffet">Buffet</option><option value="plated">Plated</option>
+          <option value="family">Family style</option><option value="packed">Packed meals / drop-off</option>
+        </select></div>
+      <div class="field"><label for="f-plate">Quoted plate price <span class="hint">blank = price from your margin</span></label><input type="text" inputmode="decimal" id="f-plate" data-f="platePrice" data-t="money" placeholder="auto"></div>
+    </div>
+
+    <h3 class="sub">Menu</h3>
+    <p class="hint">Cost is what one kg, one litre or one piece of the <em>finished</em> dish costs you to make. Portion is what one guest who takes the dish eats. "Take %" is the share of guests expected to take it. Lead hours is advance work (soaking, marinating) counted back from service.</p>
+    <div class="tablewrap">
+      <table class="breakdown grid" id="menu">
+        <thead><tr>
+          <th>Dish</th><th>Course</th><th>Station</th><th>Unit</th><th class="num">Portion</th><th class="num">Take %</th>
+          <th class="num">Cost / kg·L·pc</th><th class="num">Portions / batch</th><th class="num">Min / batch</th><th class="num">Lead h</th><th>Notes</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <datalist id="stations"></datalist>
+    <div class="btnrow"><button class="btn ghost" type="button" id="add-dish">Add dish</button></div>
+
+    <h3 class="sub">Extras</h3>
+    <p class="hint">Transport, hire, fuel, a live counter. Tick "in plate" to spread the cost over the plates; otherwise the price is billed as its own line.</p>
+    <div class="tablewrap">
+      <table class="breakdown grid" id="extras">
+        <thead><tr><th>Item</th><th class="num">Your cost</th><th>In plate</th><th class="num">Billed price</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="btnrow"><button class="btn ghost" type="button" id="add-extra">Add extra</button></div>
+  </section>
+
+  <!-- 2 · quote -->
+  <section class="panel printable" data-panel="quote" hidden>
+    <div id="quote"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" data-print>Print quote</button></div>
+  </section>
+
+  <!-- 3 · BEO -->
+  <section class="panel printable" data-panel="beo" hidden>
+    <div id="beo"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" data-print>Print BEO</button></div>
+  </section>
+
+  <!-- working figures -->
+  <section class="panel" data-panel="figures" hidden>
+    <p class="hint">These are your own working figures for this event. None of them is a rule. New events start from the defaults you save at the bottom.</p>
+    <h3 class="sub">Pricing and tax</h3>
+    <div class="card-grid">
+      <div class="field"><label for="p-market">Market</label>
+        <select id="p-market" data-f="params.market"><option value="IN">India (₹)</option><option value="PH">Philippines (₱)</option></select></div>
+      <div class="field"><label for="p-taxname">Tax line name</label><input type="text" id="p-taxname" data-f="params.taxName"></div>
+      <div class="field"><label for="p-tax">Tax rate % <span class="hint">check current rules</span></label><input type="text" inputmode="decimal" id="p-tax" data-f="params.taxBps" data-t="pct"></div>
+      <div class="field"><label for="p-margin">Target margin % of price</label><input type="text" inputmode="decimal" id="p-margin" data-f="params.marginBps" data-t="pct"></div>
+      <div class="field"><label for="p-over">Overage %</label><input type="text" inputmode="decimal" id="p-over" data-f="params.overageBps" data-t="pct"></div>
+      <div class="field"><label for="p-round">Round plate price up to</label><input type="text" inputmode="decimal" id="p-round" data-f="params.roundTo" data-t="money"></div>
+      <div class="field"><label for="p-adv">Advance on booking %</label><input type="text" inputmode="decimal" id="p-adv" data-f="params.advanceBps" data-t="pct"></div>
+    </div>
+    <h3 class="sub">Staffing</h3>
+    <div class="card-grid">
+      <div class="field"><label for="g-buffet">Guests per server · buffet</label><input type="number" min="1" id="g-buffet" data-f="params.guestsPerServer.buffet" data-t="int"></div>
+      <div class="field"><label for="g-plated">Guests per server · plated</label><input type="number" min="1" id="g-plated" data-f="params.guestsPerServer.plated" data-t="int"></div>
+      <div class="field"><label for="g-family">Guests per server · family</label><input type="number" min="1" id="g-family" data-f="params.guestsPerServer.family" data-t="int"></div>
+      <div class="field"><label for="p-cap">Servers per captain</label><input type="number" min="1" id="p-cap" data-f="params.serversPerCaptain" data-t="int"></div>
+      <div class="field"><label for="p-help">Cooks per kitchen helper</label><input type="number" min="1" id="p-help" data-f="params.cooksPerHelper" data-t="int"></div>
+      <div class="field"><label for="p-wash">Guests per dishwasher</label><input type="number" min="1" id="p-wash" data-f="params.guestsPerWasher" data-t="int"></div>
+      <div class="field"><label for="p-kmin">One cook's cooking minutes</label><input type="number" min="30" id="p-kmin" data-f="params.kitchenMinutes" data-t="int"></div>
+    </div>
+    <div class="card-grid" id="wages"></div>
+    <h3 class="sub">Timeline</h3>
+    <div class="card-grid">
+      <div class="field"><label for="t-travel">Travel, minutes</label><input type="number" min="0" id="t-travel" data-f="params.travelMinutes" data-t="int"></div>
+      <div class="field"><label for="t-setup">Setup on site, minutes</label><input type="number" min="0" id="t-setup" data-f="params.setupMinutes" data-t="int"></div>
+      <div class="field"><label for="t-service">Service, minutes</label><input type="number" min="0" id="t-service" data-f="params.serviceMinutes" data-t="int"></div>
+      <div class="field"><label for="t-break">Breakdown, minutes</label><input type="number" min="0" id="t-break" data-f="params.breakdownMinutes" data-t="int"></div>
+      <div class="field"><label for="t-guar">Final headcount, hours before</label><input type="number" min="0" id="t-guar" data-f="params.guaranteeHours" data-t="int"></div>
+      <div class="field"><label for="t-buy">Purchasing done, hours before kitchen start</label><input type="number" min="0" id="t-buy" data-f="params.purchaseHours" data-t="int"></div>
+    </div>
+    <h3 class="sub">Defaults for new events</h3>
+    <div class="card-grid">
+      <div class="field"><label for="business">Your business name <span class="hint">printed on quotes</span></label><input type="text" id="business"></div>
+    </div>
+    <div class="btnrow"><button class="btn ghost" type="button" id="save-defaults">Use these figures for new events</button></div>
+  </section>
+
+  <div class="note">
+    <p>Runs on your own machine; nothing is sent anywhere. Tax rates are parameters: confirm the GST rate for outdoor catering or the VAT and percentage-tax position that applies to your registration before you quote. This is a costing aid, not tax advice.</p>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

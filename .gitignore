@@ -1,0 +1,7 @@
+# the built binary
+/catering-quote-beo-builder
+/catering-quote-beo-builder.exe
+
+# your events, clients and costs - never commit them
+*-data.json
+*-data.json.tmp-*
